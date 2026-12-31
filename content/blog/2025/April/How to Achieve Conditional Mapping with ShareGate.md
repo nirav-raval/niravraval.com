@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/April/conditional-mapping-sharegate.png
-  alt: "If this, map that: conditional mapping with ShareGate"
+  alt: "Conditional mapping in ShareGate: the copy options screen"
   relative: true
   caption:
   hidden: false

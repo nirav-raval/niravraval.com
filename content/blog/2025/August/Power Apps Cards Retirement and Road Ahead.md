@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/August/power-apps-cards.png
-  alt: "Goodbye, Power Apps cards. Hello, Adaptive Cards"
+  alt: "Goodbye, Power Apps cards. Hello, Adaptive Cards: an expense approval card"
   relative: true
   caption:
   hidden: false

@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/January/custom-declarative-agent.png
-  alt: "Build a custom Copilot agent: declarative agent with an open-source API"
+  alt: "Custom declarative agent: a chat with the agent in Microsoft 365 Copilot"
   relative: true
   caption:
   hidden: false

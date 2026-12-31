@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2026/May/mcp-server-azure-functions.png
-  alt: "Build your own MCP server on Azure Functions"
+  alt: "MCP server on Azure Functions: request flow between client, gateway and execution engine"
   caption:
   relative: false
   hidden: false

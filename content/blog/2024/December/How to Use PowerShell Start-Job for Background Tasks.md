@@ -28,7 +28,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2024/December/powershell-start-job.png
-  alt: "Run it in the background: PowerShell Start-Job"
+  alt: "PowerShell Start-Job: run it in the background, with example commands"
   caption:
   relative: false
   hidden: false

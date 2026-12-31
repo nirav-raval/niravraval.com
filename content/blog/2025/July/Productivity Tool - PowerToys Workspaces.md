@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/July/powertoys-workspaces.png
-  alt: "Every app back in one click: PowerToys Workspaces"
+  alt: "PowerToys Workspaces: every app back in one click"
   relative: true
   caption:
   hidden: false

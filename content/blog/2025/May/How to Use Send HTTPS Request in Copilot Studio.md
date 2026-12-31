@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/May/send-https-request-copilot-studio.png
-  alt: "Call an API from your agent: Send HTTPS Request in Copilot Studio"
+  alt: "Send HTTPS requests in Copilot Studio: the HTTP Request node"
   relative: true
   caption:
   hidden: false

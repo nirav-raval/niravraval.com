@@ -27,7 +27,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2025/April/conditional-mapping-pnp-powershell.png
-  alt: "Pending in, Approved out: conditional mapping with PnP PowerShell"
+  alt: "Conditional mapping with PnP PowerShell: Pending becomes Approved"
   relative: true
   caption:
   hidden: false

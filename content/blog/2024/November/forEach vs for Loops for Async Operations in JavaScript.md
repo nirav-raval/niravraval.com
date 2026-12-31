@@ -28,7 +28,7 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2024/November/foreach-vs-for-async.png
-  alt: "forEach won’t wait: use a for loop for async work in JavaScript"
+  alt: "forEach vs for: a for...of loop that awaits each item, on a laptop screen"
   caption:
   relative: false
   hidden: false
