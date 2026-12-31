@@ -3,6 +3,10 @@ name: Create Monthly Folder
 on:
   schedule:
     - cron: "0 7 1 * *"  # Runs at 7:00 AM UTC on the 1st of every month
+  workflow_dispatch:  # Allows a manual run from the Actions tab
+
+permissions:
+  contents: write
 
 jobs:
   create-folder:
@@ -10,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Create year and month folders in blog and images
         run: |
@@ -22,16 +26,20 @@ jobs:
           IMAGE_DIR="static/Images/blog_images/$CURRENT_YEAR/$CURRENT_MONTH"
 
           # Create the directory structures
-          mkdir -p $BLOG_DIR
-          mkdir -p $IMAGE_DIR
+          mkdir -p "$BLOG_DIR"
+          mkdir -p "$IMAGE_DIR"
 
           # Add placeholder files to ensure folders are tracked in Git
-          echo "Folder for $CURRENT_YEAR/$CURRENT_MONTH" > $BLOG_DIR/.placeholder
-          echo "Folder for $CURRENT_YEAR/$CURRENT_MONTH" > $IMAGE_DIR/.placeholder
+          echo "Folder for $CURRENT_YEAR/$CURRENT_MONTH" > "$BLOG_DIR/.placeholder"
+          echo "Folder for $CURRENT_YEAR/$CURRENT_MONTH" > "$IMAGE_DIR/.placeholder"
 
           # Commit and push the changes
           git config --global user.name "Nirav-raval"
           git config --global user.email "niravraval34@gmail.com"
-          git add .
+          git add "$BLOG_DIR" "$IMAGE_DIR"
+          if git diff --cached --quiet; then
+            echo "Folders for $CURRENT_YEAR/$CURRENT_MONTH already exist"
+            exit 0
+          fi
           git commit -m "Added folders for $CURRENT_YEAR/$CURRENT_MONTH in blog and images"
           git push
