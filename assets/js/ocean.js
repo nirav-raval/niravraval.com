@@ -29,6 +29,11 @@
     try { localStorage.setItem("motion", still ? "off" : "on"); } catch {}
   });
 
+  // Rest the parts of the scene that are scrolled out of view
+  const scenes = new IntersectionObserver((entries) =>
+    entries.forEach((e) => e.target.toggleAttribute("data-away", !e.isIntersecting)));
+  page.querySelectorAll(".hero,.strip,.contact-panel").forEach((scene) => scenes.observe(scene));
+
   const start = (node, frames, duration, delay = 0, easing = out, more = {}) =>
     node.animate(frames, { duration, delay, easing, fill: "backwards", ...more });
   const from = (transform) => [{ opacity: 0, transform }, { opacity: 1, transform: "none" }];

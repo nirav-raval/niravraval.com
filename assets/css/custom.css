@@ -611,6 +611,7 @@ html:not(.dark) .hero {
   width: max(200%, 2400px);
   max-width: none;
   height: 100%;
+  will-change: transform;
   animation: drift var(--t) linear infinite;
 }
 
@@ -869,8 +870,19 @@ html:not(.dark) .hero {
     margin-inline: auto;
   }
 
+  /* Half the size to draw, and quicker, so the sea stays smooth and lively */
+  .waves svg {
+    width: max(200%, 1200px);
+    animation-duration: calc(var(--t) * 0.4);
+  }
+
+  .cloud:nth-of-type(3) {
+    display: none;
+  }
+
   .boat {
     width: 4rem;
+    animation-duration: 36s;
   }
 
   .sun,
@@ -917,6 +929,11 @@ html:not(.dark) .hero {
 @keyframes bob {
   from { transform: translateY(-5px) rotate(-0.7deg); }
   to { transform: translateY(7px) rotate(0.7deg); }
+}
+
+/* Nothing moves while it is out of view */
+.site-page [data-away] * {
+  animation-play-state: paused;
 }
 
 /* Paused with the button, or a device that asks for less motion */
