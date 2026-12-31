@@ -1,8 +1,6 @@
 {{/* Live list of pull requests from the GitHub search API, grouped by year.
      Styles are in assets/css/custom.css. */}}
 <div class="contrib" id="contrib">
-  <p class="contrib-lead" id="contrib-lead">Pull requests to the Microsoft 365 and Power Platform community.</p>
-
   <div class="contrib-controls">
     <label class="sr-only" for="contrib-search">Search pull requests</label>
     <input id="contrib-search" type="search" placeholder="Search pull requests" autocomplete="off">
@@ -172,7 +170,7 @@
     load()
       .then((prs) => {
         items = prs;
-        byId("contrib-lead").textContent =
+        byId("page-lead").textContent =
           `${prs.length} pull requests across ${countBy(prs).length} repositories in the Microsoft 365 and Power Platform community.`;
         draw();
       })

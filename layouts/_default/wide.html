@@ -1,7 +1,14 @@
-{{/* A page that uses the full width, without the article header and footer. */}}
+{{/* A full-width page with its title and lead over the sea. */}}
 {{ define "main" }}
   <article class="site-page">
-    <h1 class="page-title wide-title">{{ .Title }}</h1>
+    <div class="hero">
+      {{ partial "ocean/scene.html" (dict "front" "var(--page)") }}
+      <header class="hero-title">
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.lead }}<p class="page-lead" id="page-lead">{{ . }}</p>{{ end }}
+      </header>
+    </div>
     {{ .Content }}
   </article>
+  {{ partial "ocean/script.html" . }}
 {{ end }}

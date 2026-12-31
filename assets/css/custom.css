@@ -61,7 +61,6 @@ span:has(+ .post-views-off) {
   --panel: rgb(var(--color-neutral-100));
   --page: rgb(var(--color-neutral));
   --accent: rgb(var(--color-primary-600));
-  padding-top: 2rem;
   color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -151,7 +150,7 @@ span:has(+ .post-views-off) {
   flex-wrap: wrap;
   align-items: center;
   gap: 2.5rem 4rem;
-  padding-bottom: 3.5rem;
+  padding: 3.5rem 0 6.5rem;
 }
 
 .split-text {
@@ -162,17 +161,21 @@ span:has(+ .post-views-off) {
   min-width: 0;
 }
 
-.split-photo {
+.photo-box {
   flex: 0 1 25rem;
   width: 100%;
   max-width: 25rem;
+}
+
+.split-photo {
+  width: 100%;
   height: auto;
   aspect-ratio: 5 / 6;
   object-fit: cover;
   border-radius: 1.5rem;
 }
 
-.about-intro .split-photo {
+.about-intro .photo-box {
   flex-basis: 22rem;
   max-width: 22rem;
 }
@@ -208,22 +211,19 @@ span:has(+ .post-views-off) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1.5rem 2.5rem;
-  padding: 2.25rem 0;
-  border-block: 1px solid var(--line);
+  padding: 1.75rem 0 5.25rem;
 }
 
 .results li {
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--muted);
   font-size: 1rem;
   line-height: 1.45;
   text-wrap: balance;
 }
 
 .results-number {
-  color: var(--ink);
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1.1;
@@ -255,7 +255,7 @@ span:has(+ .post-views-off) {
   }
 }
 
-.about-intro ~ .page-section {
+.cred-section {
   border-top: 1px solid var(--line);
 }
 
@@ -269,8 +269,7 @@ span:has(+ .post-views-off) {
   width: 100%;
   aspect-ratio: 2 / 1;
   object-fit: cover;
-  border-radius: 0.75rem;
-  margin-bottom: 0.875rem;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .recent-post h3 {
@@ -381,9 +380,12 @@ span:has(+ .post-views-off) {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 2.5rem;
-  padding: 2.25rem 2.5rem;
+  padding: 2.25rem 2.5rem 4.5rem;
   border-radius: 1.5rem;
-  background: rgb(var(--color-neutral-900));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--deep);
   color: #fff;
   font-size: 1.375rem;
   font-weight: 600;
@@ -391,8 +393,8 @@ span:has(+ .post-views-off) {
 }
 
 /* Contributions */
-.contrib-lead {
-  margin: 0.875rem 0 2rem;
+.page-lead {
+  margin-top: 0.875rem;
   color: var(--muted);
   font-size: 1.25rem;
 }
@@ -535,5 +537,409 @@ span:has(+ .post-views-off) {
 @media (min-width: 853px) {
   .contrib-year {
     grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}
+
+/* Ocean: the sea and sky of the photo, on the homepage, About and Contributions.
+   The scene is in layouts/partials/ocean, the entrances in assets/js/ocean.js. */
+.site-page {
+  --sky-top: #9fd3ff;
+  --sky-low: #eef8ff;
+  --w1: #8cc6ee;
+  --w2: #3f93d6;
+  --deep: #155a9f;
+}
+
+.dark .site-page {
+  --sky-top: #0a1330;
+  --sky-low: #24437c;
+  --w1: #2f5c9c;
+  --w2: #1b4279;
+  --deep: #0e2c57;
+}
+
+/* Edge to edge, with the content still in line with the rest of the site */
+.hero,
+.strip {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+html:has(.site-page) {
+  overflow-x: clip;
+}
+
+.hero {
+  background: linear-gradient(var(--sky-top), var(--sky-low) 78%);
+}
+
+html:not(.dark) .hero {
+  --accent: rgb(var(--color-primary-800));
+  --muted: rgb(var(--color-neutral-700));
+}
+
+.hero-title {
+  padding: 3.5rem 0 10.5rem;
+}
+
+.strip {
+  background: linear-gradient(var(--deep) calc(100% - 4px), transparent 0);
+  color: #fff;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.waves {
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3.5rem;
+  pointer-events: none;
+}
+
+.waves svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: max(200%, 2400px);
+  max-width: none;
+  height: 100%;
+  animation: drift var(--t) linear infinite;
+}
+
+.waves svg.back {
+  animation-direction: reverse;
+}
+
+.waves path {
+  fill: var(--f);
+}
+
+.waves.far {
+  height: 7.5rem;
+}
+
+.waves.middle {
+  height: 5.75rem;
+}
+
+.waves.front {
+  z-index: 2;
+  height: 4rem;
+}
+
+.contact-panel .waves {
+  z-index: -1;
+}
+
+.contact-panel .btn {
+  background: #fff;
+  color: #0f3f73;
+}
+
+.sun {
+  position: absolute;
+  top: 1.625rem;
+  right: 6%;
+  width: 6.875rem;
+  height: 6.875rem;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 0 26px #fff6d666, 0 0 0 60px #fff6d633;
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+.dark .sun {
+  width: 4.875rem;
+  height: 4.875rem;
+  background: #f2f5ff;
+  box-shadow: 0 0 0 18px #cfdcff1f, 0 0 0 44px #cfdcff12;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: var(--w);
+  overflow: visible;
+  animation: cloud var(--t) linear var(--d) infinite;
+}
+
+.cloud path {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+.dark .cloud path {
+  fill: #5a78b5;
+  opacity: 0.22;
+}
+
+.star {
+  position: absolute;
+  display: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.25;
+  animation: twinkle var(--t) ease-in-out infinite alternate;
+}
+
+.dark .star {
+  display: block;
+}
+
+.boat {
+  position: absolute;
+  bottom: 3.25rem;
+  left: 0;
+  width: 5.25rem;
+  animation: sail 70s linear -14s infinite;
+}
+
+.boat svg {
+  display: block;
+  transform-origin: 50% 90%;
+  animation: rock 4.5s ease-in-out infinite alternate;
+}
+
+.photo-box {
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.split-photo {
+  box-shadow: 0 0 0 6px #fff;
+  view-transition-name: portrait;
+}
+
+.dark .split-photo {
+  box-shadow: 0 0 0 6px #dbe7ff;
+}
+
+.motion-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.625rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgb(15 23 42 / 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.motion-toggle[hidden],
+.motion-toggle .icon-play,
+[data-still] .motion-toggle .icon-pause {
+  display: none;
+}
+
+.motion-toggle svg,
+[data-still] .motion-toggle .icon-play {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.motion-toggle:hover {
+  background: rgb(15 23 42 / 0.85);
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.18em;
+  vertical-align: top;
+}
+
+.word > span {
+  display: inline-block;
+}
+
+.results-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.pic {
+  display: block;
+  overflow: clip;
+  margin-bottom: 0.875rem;
+  border-radius: 0.75rem;
+}
+
+.recent-post:hover .pic img {
+  transform: scale(1.06);
+}
+
+.btn,
+.chips li,
+.badge-grid img,
+.split-links a,
+.cred-grid a,
+.contrib-year a {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+}
+
+.btn:hover,
+.chips li:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.split-links a:hover {
+  transform: translateY(-4px);
+}
+
+.badge-grid img:hover {
+  transform: rotate(-5deg) scale(1.1);
+}
+
+.cred-grid a:hover,
+.contrib-year a:hover {
+  transform: translateX(6px);
+}
+
+/* Timeline beside the pull requests */
+.contrib {
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 853px) {
+  .contrib-year ul {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .contrib-year ul::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    bottom: 40px;
+    left: 5px;
+    width: 2px;
+    background: var(--w1);
+    transform-origin: top;
+  }
+
+  .contrib-year li {
+    position: relative;
+  }
+
+  .contrib-year li::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: -1.75rem;
+    width: 12px;
+    height: 12px;
+    border: 3px solid #3f93d6;
+    border-radius: 50%;
+    background: var(--page);
+  }
+}
+
+@media (max-width: 852px) {
+  .split-intro {
+    gap: 2.75rem;
+    padding: 2rem 0 7.5rem;
+  }
+
+  .split-intro:not(.about-intro) {
+    padding-bottom: 5rem;
+  }
+
+  .split-text {
+    flex-basis: 20rem;
+  }
+
+  .photo-box {
+    margin-inline: auto;
+  }
+
+  .boat {
+    width: 4rem;
+  }
+
+  .sun,
+  .dark .sun {
+    top: 1rem;
+    right: 7%;
+    width: 3.5rem;
+    height: 3.5rem;
+    box-shadow: 0 0 0 14px #fff6d666, 0 0 0 32px #fff6d633;
+  }
+
+  .dark .sun {
+    box-shadow: 0 0 0 14px #cfdcff1f, 0 0 0 32px #cfdcff12;
+  }
+}
+
+@keyframes drift {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes breathe {
+  to { transform: scale(1.07); }
+}
+
+@keyframes cloud {
+  from { transform: translateX(-240px); }
+  to { transform: translateX(calc(100vw + 40px)); }
+}
+
+@keyframes twinkle {
+  to { opacity: 1; }
+}
+
+@keyframes sail {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(100vw); }
+}
+
+@keyframes rock {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg) translateY(3px); }
+}
+
+@keyframes bob {
+  from { transform: translateY(-5px) rotate(-0.7deg); }
+  to { transform: translateY(7px) rotate(0.7deg); }
+}
+
+/* Paused with the button, or a device that asks for less motion */
+[data-still] .site-page * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-moving]) .site-page * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+}
+
+/* The photo glides across between the homepage and About */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(portrait) {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

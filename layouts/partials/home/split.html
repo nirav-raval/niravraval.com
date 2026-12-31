@@ -1,6 +1,8 @@
 {{/* Homepage: introduction beside a photo, results in numbers, recent posts.
      The text comes from content/_index.md. */}}
 <div class="site-page">
+  <div class="hero">
+  {{ partial "ocean/scene.html" (dict "front" "var(--deep)") }}
   <section class="split-intro">
     <div class="split-text">
       {{ with .Params.role }}<p class="split-role">{{ . | markdownify }}</p>{{ end }}
@@ -14,13 +16,17 @@
     </div>
     {{ partial "page-photo.html" (dict "page" . "class" "split-photo") }}
   </section>
+  </div>
 
   {{ with .Params.results }}
+    <div class="strip">
     <ul class="results" aria-label="Results in numbers">
       {{ range . }}
         <li><span class="results-number">{{ .number }}</span><span>{{ .text }}</span></li>
       {{ end }}
     </ul>
+    <div class="waves" aria-hidden="true">{{ partial "ocean/wave.html" (dict "amp" 24 "period" 600 "seconds" 26 "fill" "var(--page)") }}</div>
+    </div>
   {{ end }}
 
   <section class="page-section">
@@ -34,7 +40,7 @@
           {{ $cover := partial "functions/feature-image.html" . }}
           {{ with and $cover (resources.Get $cover) }}
             {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 800)) }}
-            <img class="nozoom" src="{{ $image.src }}" {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 853px) 330px, 90vw"{{ end }} alt="" loading="lazy" decoding="async">
+            <span class="pic"><img class="nozoom" src="{{ $image.src }}" {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 853px) 330px, 90vw"{{ end }} alt="" loading="lazy" decoding="async"></span>
           {{ end }}
           <h3>{{ .Title }}</h3>
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
@@ -43,3 +49,4 @@
     </div>
   </section>
 </div>
+{{ partial "ocean/script.html" . }}

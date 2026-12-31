@@ -1,0 +1,22 @@
+{{/* Sky, clouds, boat and sea behind the first section of a page. Takes a dict:
+     front (colour of the nearest wave, which runs into the section below). */}}
+<div class="scene" aria-hidden="true">
+  {{ range $i := seq 0 33 }}
+    <i class="star" style="{{ printf "left:%.1f%%;top:%.1f%%;--t:%.1fs" (math.Mod (mul $i 61.8034) 100) (math.Mod (add (mul $i $i 7.31) (mul $i 13)) 62) (add 2 (mul (mod $i 5) 0.8)) | safeCSS }}"></i>
+  {{ end }}
+  <div class="sun"></div>
+  {{ range slice (slice 40 190 95 20) (slice 150 130 130 88) (slice 250 150 110 60) }}
+    <svg class="cloud" viewBox="0 0 200 70" style="{{ printf "top:%dpx;--w:%dpx;--t:%ds;--d:-%ds" (index . 0) (index . 1) (index . 2) (index . 3) | safeCSS }}"><path d="M30 66a24 24 0 0 1 2-48 36 36 0 0 1 64-8 28 28 0 0 1 44 12 23 23 0 0 1 28 44Z"/></svg>
+  {{ end }}
+  <div class="waves far">{{ partial "ocean/wave.html" (dict "amp" 26 "period" 600 "seconds" 46 "fill" "var(--w1)" "back" true) }}</div>
+  <div class="boat">
+    <svg viewBox="0 0 84 80"><path d="M40 6v52H12Z" fill="#fff" stroke="#b4d3ec"/><path d="M45 14v44h25Z" fill="#dcecfb"/><path d="M40.5 4h3v58h-3z" fill="#7a4a2b"/><path d="M6 60h72l-11 16H18Z" fill="#b8432f"/><path d="M6 60h72l-3 5H9Z" fill="#e0654c"/></svg>
+  </div>
+  <div class="waves middle">{{ partial "ocean/wave.html" (dict "amp" 24 "period" 400 "seconds" 30 "fill" "var(--w2)") }}</div>
+</div>
+<div class="waves front" aria-hidden="true">{{ partial "ocean/wave.html" (dict "amp" 26 "period" 300 "seconds" 20 "fill" .front "back" true) }}</div>
+<button class="motion-toggle" type="button" hidden>
+  <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="currentColor"/></svg>
+  <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.500v15l12-7.500z" fill="currentColor"/></svg>
+  <span class="sr-only">Pause animations</span>
+</button>

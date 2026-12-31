@@ -2,6 +2,8 @@
      front matter, "Why I write" from the page text. */}}
 {{ define "main" }}
   <article class="site-page">
+    <div class="hero">
+    {{ partial "ocean/scene.html" (dict "front" "var(--page)") }}
     <header class="split-intro about-intro">
       {{ partial "page-photo.html" (dict "page" . "class" "split-photo") }}
       <div class="split-text">
@@ -11,6 +13,7 @@
         <div class="split-links">{{ partialCached "author-links.html" . }}</div>
       </div>
     </header>
+    </div>
 
     {{ with .Params.skills }}
       <section class="page-section side-section">
@@ -22,7 +25,7 @@
     {{ with .Params.credentials }}
       {{ $total := 0 }}
       {{ range . }}{{ $total = add $total (len .items) }}{{ end }}
-      <section class="page-section">
+      <section class="page-section cred-section">
         <h2 class="section-title">{{ $total }} Microsoft credentials</h2>
         <div class="cred-grid">
           {{ range . }}
@@ -62,6 +65,11 @@
     <section class="contact-panel">
       <p>Working on something in Microsoft 365, or stuck on it?</p>
       <a class="btn btn-main" href="mailto:contact@niravraval.com">Message me</a>
+      <div class="waves" aria-hidden="true">
+        {{ partial "ocean/wave.html" (dict "amp" 24 "period" 400 "seconds" 24 "fill" "#ffffff24") }}
+        {{ partial "ocean/wave.html" (dict "amp" 22 "period" 300 "seconds" 17 "fill" "#ffffff1f" "back" true) }}
+      </div>
     </section>
   </article>
+  {{ partial "ocean/script.html" . }}
 {{ end }}

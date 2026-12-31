@@ -1,0 +1,12 @@
+{{/* One moving wave. Takes a dict: amp (height), period (length, must divide 1200),
+     seconds (time for one loop), fill (CSS colour), back (true to move right). */}}
+{{- $p := float .period -}}
+{{- $up := sub 60.0 .amp -}}
+{{- $down := add 60.0 .amp -}}
+{{- $d := "M0 60" -}}
+{{- range $i := seq 0 (sub (div 2400 .period) 1) -}}
+  {{- $x := mul $i $p -}}
+  {{- $q := add $x (mul $p 0.25) -}}
+  {{- $d = printf "%sC%g %g %g %g %g 60S%g %g %g 60" $d $q $up $q $up (add $x (mul $p 0.5)) (add $x (mul $p 0.75)) $down (add $x $p) -}}
+{{- end -}}
+<svg viewBox="0 0 2400 120" preserveAspectRatio="none"{{ if .back }} class="back"{{ end }} style="{{ printf "--t:%ds;--f:%s" .seconds .fill | safeCSS }}"><path d="{{ $d }}V120H0Z"/></svg>

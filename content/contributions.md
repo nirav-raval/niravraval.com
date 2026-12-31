@@ -32,6 +32,7 @@ showWordCount: false
 showTableOfContents: false
 sharingLinks: false
 layout: wide
+lead: Pull requests to the Microsoft 365 and Power Platform community.
 ---
 
 {{< contributions >}}

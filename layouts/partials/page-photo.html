@@ -1,7 +1,7 @@
 {{/* Portrait on the homepage and About page. Takes a dict: page, class. */}}
 {{ with resources.Get .page.Params.photo }}
   {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 420 840)) }}
-  <img
+  <div class="photo-box"><img
     class="nozoom {{ $.class }}"
     src="{{ $image.src }}"
     {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 640px) 420px, 90vw"{{ end }}
@@ -9,5 +9,5 @@
     height="{{ .Height }}"
     alt="{{ $.page.Params.photoAlt }}"
     loading="eager"
-    fetchpriority="high">
+    fetchpriority="high"></div>
 {{ end }}

@@ -1,0 +1,3 @@
+{{/* In the page rather than deferred, so entrances start before the first paint. */}}
+{{ $js := resources.Get "js/ocean.js" | resources.Minify | resources.Fingerprint "sha256" }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
