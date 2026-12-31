@@ -7,8 +7,7 @@ tags:
   - "#LLM"
   - "#Copilot"
 author: Nirav Raval
-showToc: false
-showTableOfContents: false
+showToc: true
 TocOpen: false
 draft: false
 hidemeta: false
@@ -27,10 +26,10 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
   image: Images/blog_images/2026/May/AZFMCPcoverimage.png
-  alt:
+  alt: MCP Server on Azure Functions
   caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
   relative: false
-  hidden: true
+  hidden: false
 ---
 In my recent project, I integrated the **Model Context Protocol (MCP)** into an existing **Azure Functions** API and I wanted to share how it works and why it matters. MCP (Model Context Protocol) provides a standardized interface for connecting Large Language Models (LLMs), such as Microsoft 365 Copilot, to private data and specialized tools. While many implementations focus on local setups, deploying an MCP server in a cloud-native, serverless environment like Azure Functions offers the scalability, security, and flexibility needed for enterprise-grade applications.
 
@@ -42,7 +41,7 @@ The Gateway Pattern is the optimal architecture for implementing MCP in Azure Fu
 
 The interaction follows a structured flow where the client sends a [**JSON-RPC**](https://www.jsonrpc.org/specification) request to the `/api/mcp` endpoint. The gateway then validates this request, identifies the user context, and parses the specific method requested. Next, the execution engine uses reflection and dependency injection to find and run the necessary tool. Finally, the system packages the result into a JSON-RPC response and sends it back to the client.
 
-{{< figure align=center src="/Images/blog_images/2026/May/MCPAZ1.png" caption="(Generated using [eraser.io](https://www.eraser.io/))" alt="Alt text" >}}
+{{< figure align=center src="/Images/blog_images/2026/May/MCPAZ1.png" caption="(Generated using [eraser.io](https://www.eraser.io/))" alt="Sequence diagram: the client sends a JSON-RPC request to the gateway, which validates it and forwards it to the execution engine, and the result goes back to the client" >}}
                             
 ## The JSON-RPC Router
 
@@ -101,7 +100,7 @@ public async Task<HttpResponseData> Run([HttpTrigger(AuthorizationLevel.Anonymou
 }
 ```
 
-## 2. Dynamic Tool Discovery (`tools/list`)
+### 2. Dynamic Tool Discovery (`tools/list`)
 
 Dynamic tool discovery lets your server automatically find and expose available tools without hard-coding them. Instead of maintaining a manual list, you simply mark the methods you want to expose, and the system discovers them at runtime.
 
@@ -165,7 +164,7 @@ If you define multiple tools (for example, 5 methods with `[McpTool]`), the serv
   ]
 }
 ```
-## 3. The Execution (`tools/call`)
+### 3. The Execution (`tools/call`)
 
 The final component is the execution engine. Once the AI knows what tools exist, it needs a way to trigger them. The tools/call method maps incoming JSON arguments to C# types and invokes the corresponding method using Dependency Injection (DI). This allows your tools can access databases, logging, or other enterprise services safely.
 
