@@ -6,6 +6,7 @@ tags:
   - Microsoft365Copilot
   - BreakingBadAPI
   - APIIntegration
+topic: Copilot and AI
 author: Nirav Raval
 showToc: true
 TocOpen: true
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/January/CAcoverimage.png
-  alt: 
+  image: Images/blog_images/2025/January/custom-declarative-agent.png
+  alt: "Build a custom Copilot agent: declarative agent with an open-source API"
   relative: true
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  caption:
   hidden: false
 ---
 Back in November 2024, Microsoft introduced new [AI-powered agents](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/introducing-new-agents-in-microsoft-365/4296918?utm_source=chatgpt.com) in Microsoft 365 Copilot.  

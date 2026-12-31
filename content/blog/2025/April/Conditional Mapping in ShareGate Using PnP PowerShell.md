@@ -6,6 +6,7 @@ tags:
   - Migration
   - Powershell
   - Metadata-mapping
+topic: Migration
 author: Nirav Raval
 showToc: true
 TocOpen: true
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/April/ShareGatecoverimagePnP.png
-  alt: Image for Conditional Mapping in ShareGate Using PnP PowerShell
+  image: Images/blog_images/2025/April/conditional-mapping-pnp-powershell.png
+  alt: "Pending in, Approved out: conditional mapping with PnP PowerShell"
   relative: true
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  caption:
   hidden: false
 ---
 

@@ -6,6 +6,7 @@ tags:
   - AdaptiveCards
   - MicrosoftTeams
   - OutlookActionableMessages
+topic: Power Platform
 author: Nirav Raval
 showToc: true
 TocOpen: false
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/August/AC_Cover.png
-  alt: Image for PowerApps Card Deprecation
+  image: Images/blog_images/2025/August/power-apps-cards.png
+  alt: "Goodbye, Power Apps cards. Hello, Adaptive Cards"
   relative: true
-  caption: 
+  caption:
   hidden: false
 ---
 

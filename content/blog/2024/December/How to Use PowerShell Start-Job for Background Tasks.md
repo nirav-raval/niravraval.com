@@ -6,6 +6,7 @@ tags:
   - StartJob
   - Productivity
   - Scripting
+topic: Code and scripts
 author: Nirav Raval
 showToc: false
 showTableOfContents: false
@@ -26,11 +27,11 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: 
-  alt: 
-  caption: 
+  image: Images/blog_images/2024/December/powershell-start-job.png
+  alt: "Run it in the background: PowerShell Start-Job"
+  caption:
   relative: false
-  hidden: true
+  hidden: false
 ---
 
 

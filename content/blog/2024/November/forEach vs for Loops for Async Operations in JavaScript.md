@@ -6,6 +6,7 @@ tags:
   - AsyncAwait
   - Programming
   - Tips
+topic: Code and scripts
 author: Nirav Raval
 showToc: false
 showTableOfContents: false
@@ -26,11 +27,11 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: 
-  alt: 
-  caption: 
+  image: Images/blog_images/2024/November/foreach-vs-for-async.png
+  alt: "forEach won’t wait: use a for loop for async work in JavaScript"
+  caption:
   relative: false
-  hidden: true
+  hidden: false
 ---
 
 Well, today I learnt an important lesson. 🤔  

@@ -1,0 +1,51 @@
+{{/* Blog page: every post, with buttons for the topics set as "topic:" in the posts.
+     data-step is how many posts show at first, and how many each "Show more" adds. */}}
+{{ define "main" }}
+  {{ $posts := .RegularPages.ByDate.Reverse }}
+  {{ $topics := slice }}
+  {{ range $posts }}{{ with .Params.topic }}{{ $topics = $topics | append . }}{{ end }}{{ end }}
+  <article class="site-page blog-page">
+    <header>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="page-lead">{{ site.Params.homeDescription }}</p>
+    </header>
+    <div class="topics" role="group" aria-label="Topics" hidden>
+      <button type="button" data-topic="" aria-pressed="true">All</button>
+      {{ range $topics | uniq }}
+        <button type="button" data-topic="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{ end }}
+    </div>
+    <p class="sr-only" role="status"></p>
+    <ul class="post-grid" data-step="6">
+      {{ range $i, $post := $posts }}
+        <li data-topic="{{ .Params.topic }}">
+          <a href="{{ .RelPermalink }}">
+            <span class="post-pic">
+              {{ with (partial "functions/feature-resource.html" .).resource }}
+                {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 600 900)) }}
+                <img
+                  src="{{ $image.src }}"
+                  {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1024px) 330px, (min-width: 640px) 45vw, 90vw"{{ end }}
+                  {{ with $image.width }}width="{{ . }}"{{ end }}
+                  {{ with $image.height }}height="{{ . }}"{{ end }}
+                  alt=""
+                  loading="{{ if lt $i 3 }}eager{{ else }}lazy{{ end }}"
+                  decoding="async"
+                  class="nozoom">
+              {{ else }}
+                <span class="post-words" aria-hidden="true">{{ .Title }}</span>
+              {{ end }}
+            </span>
+            <h2><span>{{ .Title }}</span></h2>
+          </a>
+          <p class="muted">{{ .Date.Format (site.Language.Params.dateFormat | default "January 2, 2006") }} · {{ .ReadingTime }} min{{ if gt .ReadingTime 1 }}s{{ end }}</p>
+        </li>
+      {{ end }}
+    </ul>
+    <div class="more-row" hidden>
+      <button type="button" class="btn btn-plain">Show more posts</button>
+    </div>
+  </article>
+  {{ $js := resources.Get "js/blog.js" | resources.Minify | resources.Fingerprint "sha256" }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

@@ -6,6 +6,7 @@ tags:
   - "#ModelContextProtocol"
   - "#LLM"
   - "#Copilot"
+topic: Copilot and AI
 author: Nirav Raval
 showToc: true
 TocOpen: false
@@ -25,9 +26,9 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2026/May/AZFMCPcoverimage.png
-  alt: MCP Server on Azure Functions
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  image: Images/blog_images/2026/May/mcp-server-azure-functions.png
+  alt: "Build your own MCP server on Azure Functions"
+  caption:
   relative: false
   hidden: false
 ---

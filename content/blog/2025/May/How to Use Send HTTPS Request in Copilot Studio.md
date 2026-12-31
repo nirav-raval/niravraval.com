@@ -6,6 +6,7 @@ tags:
   - CopilotStudio
   - APIIntegration
   - LowCode
+topic: Copilot and AI
 author: Nirav Raval
 showToc: true
 TocOpen: true
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/May/SendHTTPsinCS.png
-  alt: Image for How to Use Send HTTPS Request in Microsoft Copilot Studio
+  image: Images/blog_images/2025/May/send-https-request-copilot-studio.png
+  alt: "Call an API from your agent: Send HTTPS Request in Copilot Studio"
   relative: true
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  caption:
   hidden: false
 ---
 

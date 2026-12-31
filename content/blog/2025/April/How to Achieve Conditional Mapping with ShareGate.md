@@ -6,6 +6,7 @@ tags:
   - Migration
   - Powershell
   - Metadata-mapping
+topic: Migration
 author: Nirav Raval
 showToc: true
 TocOpen: true
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/April/ShareGatecoverimage.png
-  alt: Image for How to Achieve Conditional Mapping with ShareGate
+  image: Images/blog_images/2025/April/conditional-mapping-sharegate.png
+  alt: "If this, map that: conditional mapping with ShareGate"
   relative: true
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  caption:
   hidden: false
 ---
 During a recent migration project, I worked with a customer who had a pretty unique requirement: they wanted to apply `conditional mappings` using ShareGate.

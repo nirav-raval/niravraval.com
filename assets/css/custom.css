@@ -960,3 +960,127 @@ html:not(.dark) .hero {
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+
+/* Blog page */
+.blog-page {
+  padding-top: clamp(1rem, 4vw, 2.5rem);
+}
+
+.blog-page .page-lead {
+  margin: 0.5rem 0 2rem;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-bottom: 2rem;
+}
+
+.topics[hidden],
+.more-row[hidden],
+.post-grid li[hidden] {
+  display: none;
+}
+
+.topics button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--edge);
+  border-radius: 9999px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.topics button:hover {
+  background: var(--panel);
+}
+
+.topics button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 2.25rem 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.post-pic {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  margin-bottom: 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.post-pic > * {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.post-grid a:hover .post-pic > * {
+  transform: scale(1.06);
+}
+
+.more-row {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+.more-row .btn {
+  cursor: pointer;
+}
+
+.more-row .btn:hover {
+  background: var(--panel);
+}
+
+/* Stands in for the cover of a post that has none */
+.post-words {
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background: linear-gradient(160deg, #dff1ff, #fdf0f0);
+  color: #155a9f;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.post-grid h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.post-grid h2 span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.post-grid a:hover h2 span {
+  background-size: 100% 2px;
+}
+
+.post-grid .muted {
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-page * {
+    transition: none;
+  }
+}

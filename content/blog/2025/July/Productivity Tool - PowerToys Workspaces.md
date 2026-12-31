@@ -6,6 +6,7 @@ tags:
   - Productivity
   - Powertoys
   - Workspaces
+topic: Productivity
 author: Nirav Raval
 showToc: true
 TocOpen: false
@@ -25,10 +26,10 @@ ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 cover:
-  image: Images/blog_images/2025/July/Productivityimage_Blog.png
-  alt: Image for Productivity Tool - PowerToys Workspaces
+  image: Images/blog_images/2025/July/powertoys-workspaces.png
+  alt: "Every app back in one click: PowerToys Workspaces"
   relative: true
-  caption: Generated using [OG Image Playground by Vercel](https://og-playground.vercel.app/)
+  caption:
   hidden: false
 ---
  
