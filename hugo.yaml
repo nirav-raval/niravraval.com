@@ -94,12 +94,9 @@ params:
     showScrollToTop: true
 
   homepage:
-    layout: profile
-    showRecent: true
-    showRecentItems: 6
-    showMoreLink: true
-    showMoreLinkDest: /blog/
-    cardView: true
+    layout: split # layouts/partials/home/split.html, text in content/_index.md
+    showRecent: false # split.html lists the recent posts itself
+    showRecentItems: 3
 
   article:
     showHero: true

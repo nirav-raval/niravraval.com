@@ -1,540 +1,186 @@
-<div class="table-container">
-  <div class="search-filter-wrapper">
-    <input
-      type="text"
-      id="search-input"
-      placeholder="Search..."
-      class="search-input"
-    />
+{{/* Live list of pull requests from the GitHub search API, grouped by year.
+     Styles are in assets/css/custom.css. */}}
+<div class="contrib" id="contrib">
+  <p class="contrib-lead" id="contrib-lead">Pull requests to the Microsoft 365 and Power Platform community.</p>
 
-    <div
-      class="toggle-group"
-      role="radiogroup"
-      aria-label="Filter Pull Requests"
-    >
-      <button
-        type="button"
-        id="closed-filter"
-        class="toggle-btn active"
-        aria-pressed="true"
-      >
-        Closed
-      </button>
-      <button
-        type="button"
-        id="open-filter"
-        class="toggle-btn"
-        aria-pressed="false"
-      >
-        Open
-      </button>
+  <div class="contrib-controls">
+    <label class="sr-only" for="contrib-search">Search pull requests</label>
+    <input id="contrib-search" type="search" placeholder="Search pull requests" autocomplete="off">
+    <div class="contrib-toggle" role="group" aria-label="Pull request state">
+      <button type="button" data-state="closed" aria-pressed="true">Closed</button>
+      <button type="button" data-state="open" aria-pressed="false">Open</button>
     </div>
   </div>
+  <div class="contrib-repos" id="contrib-repos" role="group" aria-label="Repository"></div>
 
-  <table
-    id="contrib-table"
-    aria-live="polite"
-    aria-relevant="all"
-    aria-label="GitHub Pull Requests"
-  >
-    <thead>
-      <tr>
-        <th style="width: 34%">Repository Name</th>
-        <th style="width: 30%">Issue Title</th>
-        <th style="width: 19%">Date</th>
-        <th style="width: 17%"><span class="sr-only">Link</span></th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
-
-  <div
-    id="loading-indicator"
-    class="loading-indicator"
-    aria-live="assertive"
-    aria-atomic="true"
-    hidden
-  >
-    Loading PRs...
-  </div>
-
-  <div class="github-source-info" style="text-align: center; margin-top: 20px">
-    (Live from
-    <a
-      href="https://github.com/nirav-raval"
-      target="_blank"
-      rel="noopener noreferrer"
-      >GitHub</a
-    >
-    using
-    <a
-      href="https://docs.github.com/en/rest/about-the-rest-api/about-the-rest-api?apiVersion=2022-11-28"
-      target="_blank"
-      rel="noopener noreferrer"
-      >GitHub API</a
-    >)
-  </div>
-  <div class="pagination">
-    <button id="prev-btn" class="pagination-button" aria-label="Previous page">
-      Previous
-    </button>
-    <span id="page-info" class="page-info" aria-live="polite" aria-atomic="true"
-      >Page 1</span
-    >
-    <button id="next-btn" class="pagination-button" aria-label="Next page">
-      Next
-    </button>
-  </div>
+  <p class="contrib-status" id="contrib-status" role="status">Loading pull requests…</p>
+  <div id="contrib-list"></div>
+  <p class="contrib-source">Live from <a href="https://github.com/nirav-raval" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 </div>
 
-<style>
-  .table-container {
-    /* Blowfish colours, so the table follows the colour scheme */
-    --c-primary: rgb(var(--color-neutral-800));
-    --c-primary-hover: rgb(var(--color-primary-700));
-    --c-theme: rgb(var(--color-neutral));
-    --c-border: rgb(var(--color-neutral-300));
-    --c-code-bg: rgb(var(--color-neutral-100));
-    --c-accent: rgb(var(--color-primary-600));
-    --c-accent-light: rgb(var(--color-primary-100));
-    
-    margin: 24px 0 10px;
-    color: var(--c-primary);
-  }
-
-  .dark .table-container {
-    --c-primary: rgb(var(--color-neutral-200));
-    --c-theme: rgb(var(--color-neutral-800));
-    --c-border: rgb(var(--color-neutral-600));
-    --c-code-bg: rgb(var(--color-neutral-700));
-    --c-accent: rgb(var(--color-primary-400));
-    --c-accent-light: rgb(var(--color-neutral-700));
-  }
-
-  /* Wrapper for search + toggles */
-  .search-filter-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  .search-input {
-    flex-grow: 1;
-    min-width: 200px;
-    padding: 10px 14px;
-    border: 1.5px solid var(--c-border);
-    border-radius: 6px;
-    font-size: 1rem;
-    background-color: var(--c-theme);
-    color: var(--c-primary);
-    transition: border-color 0.3s ease;
-  }
-
-  .search-input:focus {
-    outline: none;
-    border-color: var(--c-accent);
-    box-shadow: 0 0 6px var(--c-accent-light);
-  }
-
-  .toggle-group {
-    display: flex;
-    border: 1.5px solid var(--c-border);
-    border-radius: 25px;
-    background-color: var(--c-theme);
-    overflow: hidden;
-    user-select: none;
-  }
-
-  .toggle-btn {
-    cursor: pointer;
-    padding: 8px 22px;
-    border: none;
-    background-color: transparent;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--c-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
-    border-radius: 0;
-    flex: 1 1 auto;
-  }
-
-  .toggle-btn:not(:last-child) {
-    border-right: 1.5px solid var(--c-border);
-  }
-
-  .toggle-btn:hover,
-  .toggle-btn:focus-visible {
-    background-color: var(--c-accent-light);
-    color: var(--c-accent);
-    outline: none;
-  }
-
-  .toggle-btn.active {
-    background-color: var(--c-accent);
-    color: var(--c-theme);
-    cursor: default;
-    text-decoration: none;
-  }
-
-  /* Table styling */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    background-color: var(--c-theme);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: opacity 0.3s ease;
-  }
-
-  th,
-  td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--c-border);
-  }
-
-  th {
-    font-weight: 600;
-    text-transform: capitalize;
-    letter-spacing: 0.06rem;
-    background-color: var(--c-code-bg);
-    color: var(--c-primary);
-  }
-
-  td {
-    font-size: 0.95rem;
-    color: var(--c-primary);
-    word-break: break-word;
-  }
-
-  td a {
-    text-decoration: none;
-  }
-
-  td a:hover,
-  td a:focus-visible {
-    text-decoration: none;
-    outline: none;
-  }
-
-  /* Loading indicator */
-  .loading-indicator {
-    text-align: center;
-    font-style: italic;
-    color: var(--c-accent);
-    margin-top: 10px;
-    font-weight: 600;
-  }
-
-  /* Pagination */
-  .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 25px;
-    gap: 15px;
-  }
-
-  .pagination-button {
-    padding: 10px 24px;
-    border: none;
-    border-radius: 9999px; /* pill shape matching custom styles */
-    background-color: var(--c-accent);
-    color: var(--c-theme);
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .pagination-button:hover:not(:disabled),
-  .pagination-button:focus-visible:not(:disabled) {
-    background-color: var(--c-primary-hover);
-    transform: scale(1.05);
-    outline: none;
-  }
-
-  .pagination-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .page-info {
-    font-weight: 600;
-    font-size: 1rem;
-    min-width: 100px;
-    text-align: center;
-  }
-
-  /* Blowfish shows tables as blocks, which leaves gaps when there are few rows */
-  @media (min-width: 601px) {
-    #contrib-table {
-      display: table;
-    }
-  }
-
-  /* Responsive Design */
-  @media (max-width: 600px) {
-    .search-filter-wrapper {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .toggle-group {
-      width: 100%;
-      border-radius: 6px;
-    }
-
-    .toggle-btn {
-      font-size: 1rem;
-      padding: 12px;
-    }
-
-    table,
-    thead,
-    tbody,
-    th,
-    td,
-    tr {
-      display: block;
-    }
-
-    thead {
-      display: none;
-    }
-
-    tr {
-      margin-bottom: 1.25rem;
-      border: 1px solid var(--c-border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    td {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--c-border);
-    }
-
-    td::before {
-      content: attr(data-label);
-      font-weight: 600;
-      color: var(--c-primary);
-      flex-basis: 40%;
-    }
-  }
-
-  /* Empty state styling */
-  #page-info:empty {
-    font-style: italic;
-    color: var(--c-border);
-  }
-</style>
-
 <script>
-  let allItems = []; // Closed PRs
-  let openItems = []; // Open PRs
-  let currentItems = [];
-  let currentPage = 1;
-  const itemsPerPage = 5;
+  (function () {
+    const username = "nirav-raval";
+    // Superseded pull requests that should not be listed
+    const ignored = new Set([
+      "Adam-it/cli-microsoft365#3",
+      "pnp/cli-microsoft365#7018",
+      "pnp/vscode-viva#496",
+      "pnp/vscode-viva#597",
+      "pnp/vscode-viva#598",
+      "pnp/vscode-viva#599",
+      "pnp/vscode-viva#601",
+      "pnp/vscode-viva#602",
+    ]);
 
-  const username = "nirav-raval";
-  const tableBody = document.querySelector("#contrib-table tbody");
-  const searchInput = document.getElementById("search-input");
-  const prevButton = document.getElementById("prev-btn");
-  const nextButton = document.getElementById("next-btn");
-  const pageInfo = document.getElementById("page-info");
+    const byId = (id) => document.getElementById(id);
+    const search = byId("contrib-search");
+    const repoBar = byId("contrib-repos");
+    const status = byId("contrib-status");
+    const list = byId("contrib-list");
+    const stateButtons = document.querySelectorAll(".contrib-toggle button");
 
-  const closedFilterBtn = document.getElementById("closed-filter");
-  const openFilterBtn = document.getElementById("open-filter");
-  const loadingIndicator = document.getElementById("loading-indicator");
+    let items = [];
+    let state = "closed";
+    let repo = "";
 
-  const ignoreList = [496, 3, 601, 598, 597, 602, 599, 7018];
-
-  function setLoading(isLoading) {
-    loadingIndicator.hidden = !isLoading;
-
-    document.getElementById("contrib-table").style.opacity = isLoading
-      ? "0.5"
-      : "1";
-  }
-
-  async function fetchClosedPRs(page = 1) {
-    setLoading(true);
-    const res = await fetch(
-      `https://api.github.com/search/issues?q=author:${username}+type:pr+is:closed&per_page=100&page=${page}`
-    );
-    const data = await res.json();
-
-    const filteredItems = data.items.filter(
-      (pr) => !ignoreList.includes(pr.number)
-    );
-    allItems = allItems.concat(filteredItems);
-
-    if (data.items.length === 100) {
-      await fetchClosedPRs(page + 1);
-    } else {
-      setLoading(false);
-      updateCombinedItems();
-    }
-  }
-
-  async function fetchOpenPRs(page = 1) {
-    setLoading(true);
-    const res = await fetch(
-      `https://api.github.com/search/issues?q=author:${username}+type:pr+is:open&per_page=100&page=${page}`
-    );
-    const data = await res.json();
-
-    const filteredItems = data.items.filter(
-      (pr) => !ignoreList.includes(pr.number)
-    );
-    openItems = openItems.concat(filteredItems);
-
-    if (data.items.length === 100) {
-      await fetchOpenPRs(page + 1);
-    } else {
-      setLoading(false);
-      updateCombinedItems();
-    }
-  }
-
-  function updateCombinedItems() {
-    currentItems = [];
-
-    if (closedFilterBtn.classList.contains("active")) {
-      currentItems = currentItems.concat(allItems);
-    }
-    if (openFilterBtn.classList.contains("active")) {
-      currentItems = currentItems.concat(openItems);
+    // textContent only: titles come from GitHub and are never treated as HTML
+    function make(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
 
-    const searchTerm = searchInput.value.toLowerCase();
-    if (searchTerm) {
-      currentItems = currentItems.filter(
-        (pr) =>
-          pr.title.toLowerCase().includes(searchTerm) ||
-          pr.repository_url.toLowerCase().includes(searchTerm)
+    function tidyTitle(title) {
+      const text = title
+        .replace(/[\s.|]*\bcloses:?\s+#\d+\s*$/i, "")
+        .replace(/^(\[[^\]]+\]\s*:?|(fix|feat|docs|chore):)\s*/i, "")
+        .replace(/`/g, "")
+        .trim();
+      return text ? text[0].toUpperCase() + text.slice(1) : title;
+    }
+
+    async function load() {
+      const found = [];
+      for (let page = 1; page <= 10; page++) {
+        const res = await fetch(
+          `https://api.github.com/search/issues?q=author:${username}+type:pr&per_page=100&page=${page}`
+        );
+        if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+        const data = await res.json();
+        found.push(...data.items);
+        if (data.items.length < 100) break;
+      }
+      return found
+        .map((pr) => ({
+          repo: pr.repository_url.split("/").slice(-2).join("/"),
+          number: pr.number,
+          title: tidyTitle(pr.title),
+          url: pr.html_url,
+          state: pr.state,
+          date: new Date(pr.closed_at || pr.created_at),
+        }))
+        .filter(
+          (pr) =>
+            !ignored.has(`${pr.repo}#${pr.number}`) &&
+            pr.repo.split("/")[0].toLowerCase() !== username
+        )
+        .sort((a, b) => b.date - a.date);
+    }
+
+    function countBy(prs) {
+      const counts = new Map();
+      prs.forEach((pr) => counts.set(pr.repo, (counts.get(pr.repo) || 0) + 1));
+      return [...counts].sort((a, b) => b[1] - a[1]);
+    }
+
+    function drawRepos(prs) {
+      const focused = repoBar.contains(document.activeElement) ? document.activeElement.dataset.repo : null;
+      repoBar.replaceChildren(
+        ...[["", prs.length], ...countBy(prs)].map(([name, count]) => {
+          const button = make("button", "", `${name ? name.split("/")[1] : "All"} ${count}`);
+          button.type = "button";
+          button.dataset.repo = name;
+          button.setAttribute("aria-pressed", String(name === repo));
+          button.addEventListener("click", () => {
+            repo = name;
+            draw();
+          });
+          return button;
+        })
       );
+      if (focused !== null) {
+        [...repoBar.children].find((b) => b.dataset.repo === focused)?.focus();
+      }
     }
 
-    currentItems.sort((a, b) => {
-      const dateA = a.closed_at
-        ? Date.parse(a.closed_at)
-        : Date.parse(a.updated_at);
-      const dateB = b.closed_at
-        ? Date.parse(b.closed_at)
-        : Date.parse(b.updated_at);
-      return dateB - dateA;
-    });
+    function row(pr) {
+      const link = make("a");
+      link.href = pr.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const text = make("span", "contrib-text");
+      text.append(
+        make("span", "contrib-title", pr.title),
+        make("span", "contrib-repo", `${pr.repo} #${pr.number}`)
+      );
+      const date = make("time", "contrib-date", pr.date.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+      date.dateTime = pr.date.toISOString();
+      link.append(text, date);
+      const item = make("li");
+      item.append(link);
+      return item;
+    }
 
-    currentPage = 1;
-    displaySortedPRs();
-  }
+    function draw() {
+      const inState = items.filter((pr) => pr.state === state);
+      if (repo && !inState.some((pr) => pr.repo === repo)) repo = "";
+      drawRepos(inState);
 
-  function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    return date
-      .toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "2-digit",
+      const term = search.value.trim().toLowerCase();
+      const shown = inState.filter(
+        (pr) => (!repo || pr.repo === repo) && (!term || `${pr.title} ${pr.repo}`.toLowerCase().includes(term))
+      );
+
+      const years = [...new Set(shown.map((pr) => pr.date.getFullYear()))];
+      list.replaceChildren(
+        ...years.map((year) => {
+          const section = make("section", "contrib-year");
+          const rows = make("ul");
+          rows.append(...shown.filter((pr) => pr.date.getFullYear() === year).map(row));
+          section.append(make("h2", "", String(year)), rows);
+          return section;
+        })
+      );
+
+      status.classList.toggle("sr-only", shown.length > 0);
+      if (shown.length) status.textContent = `${shown.length} pull requests shown`;
+      else if (!inState.length) status.textContent = `No ${state} pull requests right now.`;
+      else status.textContent = "No pull requests match. Try another word or repository.";
+    }
+
+    search.addEventListener("input", () => items.length && draw());
+    stateButtons.forEach((button) =>
+      button.addEventListener("click", () => {
+        state = button.dataset.state;
+        stateButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        if (items.length) draw();
       })
-      .replace(/ /g, "-");
-  }
+    );
 
-  function displaySortedPRs() {
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = Math.min(startIndex + itemsPerPage, currentItems.length);
-    const displayedItems = currentItems.slice(startIndex, endIndex);
-
-    tableBody.innerHTML = "";
-
-    displayedItems.forEach((pr) => {
-      const repoParts = pr.repository_url.split("/").slice(-2);
-      const repoOwner = repoParts[0];
-      const repoName = repoParts[1];
-      if (repoOwner.toLowerCase() === username.toLowerCase()) return;
-
-      const repoPath = `${repoOwner}/${repoName}`;
-      const repoUrl = `https://github.com/${repoPath}`;
-      const title = pr.title;
-      const dateToShow = pr.closed_at ? pr.closed_at : pr.created_at;
-      const closedDate = formatDate(dateToShow);
-
-      const link = pr.html_url;
-
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td data-label="Repository"><a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${repoPath}</a></td>
-        <td data-label="Title">${title}</td>
-        <td data-label="Closed Date">${closedDate}</td>
-        <td data-label="Link"><a href="${link}" target="_blank" rel="noopener noreferrer">View PR</a></td>
-      `;
-      tableBody.appendChild(row);
-    });
-
-    if (currentItems.length === 0) {
-      pageInfo.innerText = "No results";
-    } else {
-      const totalPages = Math.ceil(currentItems.length / itemsPerPage);
-      pageInfo.innerText = `Page ${currentPage} / ${totalPages}`;
-    }
-    prevButton.disabled = currentPage === 1;
-    nextButton.disabled = endIndex >= currentItems.length;
-  }
-
-  function setActiveFilter(selectedBtn) {
-    // Remove active from both first
-    closedFilterBtn.classList.remove("active");
-    closedFilterBtn.setAttribute("aria-pressed", "false");
-    openFilterBtn.classList.remove("active");
-    openFilterBtn.setAttribute("aria-pressed", "false");
-
-    // Activate selected
-    selectedBtn.classList.add("active");
-    selectedBtn.setAttribute("aria-pressed", "true");
-  }
-
-  closedFilterBtn.addEventListener("click", () => {
-    if (closedFilterBtn.classList.contains("active")) return; // prevent re-click
-    setActiveFilter(closedFilterBtn);
-    updateCombinedItems();
-  });
-
-  openFilterBtn.addEventListener("click", () => {
-    if (openFilterBtn.classList.contains("active")) return; // prevent re-click
-    setActiveFilter(openFilterBtn);
-    if (openItems.length === 0) {
-      fetchOpenPRs();
-    } else {
-      updateCombinedItems();
-    }
-  });
-
-  searchInput.addEventListener("input", () => {
-    updateCombinedItems();
-  });
-
-  prevButton.addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage -= 1;
-      displaySortedPRs();
-    }
-  });
-
-  nextButton.addEventListener("click", () => {
-    if (currentPage * itemsPerPage < currentItems.length) {
-      currentPage += 1;
-      displaySortedPRs();
-    }
-  });
-
-  // Initial load - fetch closed PRs only
-  fetchClosedPRs();
+    load()
+      .then((prs) => {
+        items = prs;
+        byId("contrib-lead").textContent =
+          `${prs.length} pull requests across ${countBy(prs).length} repositories in the Microsoft 365 and Power Platform community.`;
+        draw();
+      })
+      .catch(() => {
+        status.textContent = "The pull requests could not be loaded right now. You can still see them on ";
+        const link = make("a", "", "GitHub");
+        link.href = `https://github.com/search?q=author%3A${username}+type%3Apr&type=pullrequests`;
+        status.append(link, ".");
+      });
+  })();
 </script>

@@ -8,7 +8,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: 
+description: "Pull requests by Nirav Raval to the Microsoft 365 and Power Platform community."
 canonicalURL: 
 disableHLJS: true
 disableShare: true
@@ -31,6 +31,7 @@ showPagination: false
 showWordCount: false
 showTableOfContents: false
 sharingLinks: false
+layout: wide
 ---
 
 {{< contributions >}}

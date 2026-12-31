@@ -1,0 +1,45 @@
+{{/* Homepage: introduction beside a photo, results in numbers, recent posts.
+     The text comes from content/_index.md. */}}
+<div class="site-page">
+  <section class="split-intro">
+    <div class="split-text">
+      {{ with .Params.role }}<p class="split-role">{{ . | markdownify }}</p>{{ end }}
+      <h1 class="page-title">{{ .Params.heading | default .Title }}</h1>
+      {{ with .Params.intro }}<p class="split-lead">{{ . | markdownify }}</p>{{ end }}
+      <div class="btn-row">
+        <a class="btn btn-main" href="{{ "about/" | relURL }}">Read my story</a>
+        <a class="btn btn-plain" href="{{ "blog/" | relURL }}">Browse the blog</a>
+      </div>
+      <div class="split-links">{{ partialCached "author-links.html" . }}</div>
+    </div>
+    {{ partial "page-photo.html" (dict "page" . "class" "split-photo") }}
+  </section>
+
+  {{ with .Params.results }}
+    <ul class="results" aria-label="Results in numbers">
+      {{ range . }}
+        <li><span class="results-number">{{ .number }}</span><span>{{ .text }}</span></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
+  <section class="page-section">
+    <div class="section-head">
+      <h2 class="section-title">Recent posts</h2>
+      <a class="text-link" href="{{ "blog/" | relURL }}">All posts</a>
+    </div>
+    <div class="recent-grid">
+      {{ range first (site.Params.homepage.showRecentItems | default 3) (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+        <a class="recent-post" href="{{ .RelPermalink }}">
+          {{ $cover := partial "functions/feature-image.html" . }}
+          {{ with and $cover (resources.Get $cover) }}
+            {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 400 800)) }}
+            <img class="nozoom" src="{{ $image.src }}" {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 853px) 330px, 90vw"{{ end }} alt="" loading="lazy" decoding="async">
+          {{ end }}
+          <h3>{{ .Title }}</h3>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+</div>

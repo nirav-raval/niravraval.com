@@ -1,0 +1,67 @@
+{{/* About page. Everything comes from content/about.md: the lists from the
+     front matter, "Why I write" from the page text. */}}
+{{ define "main" }}
+  <article class="site-page">
+    <header class="split-intro about-intro">
+      {{ partial "page-photo.html" (dict "page" . "class" "split-photo") }}
+      <div class="split-text">
+        <h1 class="page-title">{{ .Params.heading | default .Title }}</h1>
+        {{ with .Params.lead }}<p class="about-lead">{{ . | markdownify }}</p>{{ end }}
+        {{ range .Params.intro }}<p class="muted">{{ . | markdownify }}</p>{{ end }}
+        <div class="split-links">{{ partialCached "author-links.html" . }}</div>
+      </div>
+    </header>
+
+    {{ with .Params.skills }}
+      <section class="page-section side-section">
+        <h2 class="section-title">What I work with</h2>
+        <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      </section>
+    {{ end }}
+
+    {{ with .Params.credentials }}
+      {{ $total := 0 }}
+      {{ range . }}{{ $total = add $total (len .items) }}{{ end }}
+      <section class="page-section">
+        <h2 class="section-title">{{ $total }} Microsoft credentials</h2>
+        <div class="cred-grid">
+          {{ range . }}
+            <div>
+              <h3>{{ .group }}</h3>
+              <ul>
+                {{ range .items }}
+                  <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><span class="cred-code">{{ .code }}</span><span>{{ .name }}</span></a></li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .Params.badges }}
+      <section class="badge-panel">
+        <h2 class="section-title">Badges</h2>
+        <div class="badge-grid">
+          {{ range . }}
+            {{ $alt := .alt }}
+            {{ with resources.Get .image }}<img class="nozoom" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy">{{ end }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+
+    <section class="side-section why-section">
+      <h2 class="section-title">Why I write</h2>
+      <div>
+        <div class="why-text">{{ .Content }}</div>
+        <a class="btn btn-main" href="{{ "blog/" | relURL }}">Browse the blog</a>
+      </div>
+    </section>
+
+    <section class="contact-panel">
+      <p>Working on something in Microsoft 365, or stuck on it?</p>
+      <a class="btn btn-main" href="mailto:contact@niravraval.com">Message me</a>
+    </section>
+  </article>
+{{ end }}

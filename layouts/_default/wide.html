@@ -1,0 +1,7 @@
+{{/* A page that uses the full width, without the article header and footer. */}}
+{{ define "main" }}
+  <article class="site-page">
+    <h1 class="page-title wide-title">{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+{{ end }}
