@@ -39,10 +39,10 @@
   >
     <thead>
       <tr>
-        <th style="width: 40%">Repository Name</th>
+        <th style="width: 34%">Repository Name</th>
         <th style="width: 30%">Issue Title</th>
-        <th style="width: 20%">Date</th>
-        <th style="width: 10%"></th>
+        <th style="width: 19%">Date</th>
+        <th style="width: 17%"><span class="sr-only">Link</span></th>
       </tr>
     </thead>
     <tbody></tbody>
@@ -89,16 +89,26 @@
 
 <style>
   .table-container {
-    --c-primary: var(--primary);
-    --c-primary-hover: var(--secondary);
-    --c-theme: var(--theme);
-    --c-border: var(--border);
-    --c-code-bg: var(--tertiary);
-    --c-accent: var(--primary);
-    --c-accent-light: var(--entry);
+    /* Blowfish colours, so the table follows the colour scheme */
+    --c-primary: rgb(var(--color-neutral-800));
+    --c-primary-hover: rgb(var(--color-primary-700));
+    --c-theme: rgb(var(--color-neutral));
+    --c-border: rgb(var(--color-neutral-300));
+    --c-code-bg: rgb(var(--color-neutral-100));
+    --c-accent: rgb(var(--color-primary-600));
+    --c-accent-light: rgb(var(--color-primary-100));
     
-    margin: 40px 10px 10px 10px;
+    margin: 24px 0 10px;
     color: var(--c-primary);
+  }
+
+  .dark .table-container {
+    --c-primary: rgb(var(--color-neutral-200));
+    --c-theme: rgb(var(--color-neutral-800));
+    --c-border: rgb(var(--color-neutral-600));
+    --c-code-bg: rgb(var(--color-neutral-700));
+    --c-accent: rgb(var(--color-primary-400));
+    --c-accent-light: rgb(var(--color-neutral-700));
   }
 
   /* Wrapper for search + toggles */
@@ -165,6 +175,7 @@
     background-color: var(--c-accent);
     color: var(--c-theme);
     cursor: default;
+    text-decoration: none;
   }
 
   /* Table styling */
@@ -173,7 +184,7 @@
     border-collapse: collapse;
     table-layout: fixed;
     background-color: var(--c-theme);
-    box-shadow: var(--card-shadow); /* modern shadow */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     border-radius: 12px;
     overflow: hidden;
     transition: opacity 0.3s ease;
@@ -232,7 +243,7 @@
     padding: 10px 24px;
     border: none;
     border-radius: 9999px; /* pill shape matching custom styles */
-    background-color: var(--c-primary);
+    background-color: var(--c-accent);
     color: var(--c-theme);
     cursor: pointer;
     font-weight: 600;
@@ -257,6 +268,13 @@
     font-size: 1rem;
     min-width: 100px;
     text-align: center;
+  }
+
+  /* Blowfish shows tables as blocks, which leaves gaps when there are few rows */
+  @media (min-width: 601px) {
+    #contrib-table {
+      display: table;
+    }
   }
 
   /* Responsive Design */

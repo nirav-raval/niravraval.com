@@ -1,7 +1,7 @@
-baseurl: 'https://niravraval.com/'
-languageCode: en-us
+baseURL: 'https://niravraval.com/'
+locale: en-us
 title: Nirav Raval
-theme: PaperMod
+theme: blowfish
 enableRobotsTXT: true
 enableEmoji: true
 enableGitInfo: true
@@ -10,121 +10,144 @@ pagination:
   disableAliases: false
   pagerSize: 6
   path: page
-Taxonomies:
+taxonomies:
   tag: tags
   category: categories
   series: series
 minify:
   disableXML: true
   minifyOutput: true
-params:
-  env: production
-  mainSections:
-    - blog
-  author: Nirav Raval
-  title: niravraval.com
-  keyword:
-    - blog
-  images:
-    - 'https://niravraval.com/Images/Nirav_about.jpg'
-  DateFormat: 'January 2, 2006'
-  defaultTheme: light
-  goatcounter: "niravraval"
-  disableThemeToggle: false
-  ShowFullTextinRSS: true
-  ShowReadingTime: true
-  ShowShareButtons: true
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  disableSpecial1stPost: false
-  disableScrollToTop: false
-  comments: true
-  hidemeta: false
-  hideSummary: false
-  showtoc: true
-  tocopen: true
-  social:
-    twitter: nrvrvl
-    github: nirav-raval
-    linkedin: nrvrvl
-  assets:
-    favicon: /favicon.png
-    favicon16x16: /favicon-16x16.png
-    favicon32x32: /favicon-32x32.png
-    apple_touch_icon: /favicon.png
-    safari_pinned_tab: /favicon.png
-  label:
-    text: Nirav Raval
-    iconHeight: 35
-  profileMode:
-    enabled: false
-    imageUrl: 'https://niravraval.com/Images/Nirav_about.jpg'
-  homeInfoParams:
-    Title: "Hi, I'm Nirav 👋"
-    Content:  >
 
-        👨‍💻 Developer at [Creospark.](https://creospark.com)
+# Images stay in static/Images (the monthly workflow creates the folders there).
+# Mounting them as assets too lets the theme resize covers and screenshots.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static
+      target: static
+    - source: static/Images
+      target: assets/Images
 
+# Needed by Blowfish
+markup:
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+      attribute:
+        block: true
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
 
-        📌 Helping teams do more with Microsoft 365
-
-
-        📝 Writing about Microsoft 365 Copilot, Power Platform, and more.
-
-        
-        [Read my story...](https://niravraval.com/about)
-      
-  cover:
-    linkFullImages: false
-    hiddenInList: false
-    hiddenInSingle: false
-    responsiveImages: true
-  editPost:
-    URL: 'https://github.com/nirav-raval/niravraval.com/tree/master/content'
-    Text: Suggest Changes
-    appendFilePath: true
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 1000
-    threshold: 0.4
-    minMatchCharLength: 0
-    keys:
-      - title
-      - permalink
-      - summary
-      - content
-  socialIcons:
-    - name: linkedin
-      url: "https://Linkedin.com/in/nrvrvl"
-    - name: github
-      url: "https://github.com/nirav-raval"
-    - name: Mail
-      url: mailto:contact@niravraval.com
-    - name: RSS
-      url: index.xml
 outputs:
   home:
     - HTML
     - RSS
-    - JSON
+    - JSON # search index
 services:
   googleAnalytics:
     ID: "G-R8SM2MBWXY"
+
+languages:
+  en:
+    params:
+      dateFormat: 'January 2, 2006'
+
+params:
+  env: production
+  mainSections:
+    - blog
+  homeDescription: Writing about Microsoft 365 Copilot, Power Platform, and more.
+  keywords:
+    - blog
+  goatcounter: "niravraval"
+
+  colorScheme: blowfish # other schemes: themes/blowfish/assets/css/schemes
+  defaultAppearance: light
+  autoSwitchAppearance: false
+  enableSearch: true
+  enableCodeCopy: true
+  defaultSocialImage: Images/About_me/Nirav_about.jpg
+
+  author:
+    name: Nirav Raval
+    image: Images/About_me/Nirav_about.jpg
+    headline: "Hi, I'm Nirav 👋"
+    links:
+      - linkedin: "https://Linkedin.com/in/nrvrvl"
+      - github: "https://github.com/nirav-raval"
+      - email: "mailto:contact@niravraval.com"
+      - rss: "https://niravraval.com/index.xml"
+
+  header:
+    layout: basic
+  footer:
+    showMenu: true
+    showCopyright: true
+    showThemeAttribution: false
+    showAppearanceSwitcher: true
+    showScrollToTop: true
+
+  homepage:
+    layout: profile
+    showRecent: true
+    showRecentItems: 6
+    showMoreLink: true
+    showMoreLinkDest: /blog/
+    cardView: true
+
+  article:
+    showHero: true
+    heroStyle: cover # layouts/partials/hero/cover.html, reads "cover:" from the post
+    showBreadcrumbs: true
+    showDate: true
+    showReadingTime: true
+    showWordCount: true
+    showViews: true # GoatCounter, layouts/partials/meta/views.html
+    showComments: true # Giscus, layouts/partials/comments.html
+    showTableOfContents: true
+    showTaxonomies: true
+    showPagination: true
+    showAuthor: true
+    showEdit: true
+    editURL: 'https://github.com/nirav-raval/niravraval.com/tree/master/content'
+    editAppendPath: true
+    sharingLinks:
+      - twitter
+      - linkedin
+      - reddit
+      - facebook
+      - whatsapp
+      - telegram
+
+  list:
+    showBreadcrumbs: true
+    cardView: true
+    groupByYear: false
+  term:
+    showBreadcrumbs: true
+    cardView: true
+    showTableOfContents: false
+  sitemap:
+    excludedKinds: []
+
 menu:
   main:
     - name: Blog
-      url: blog/
+      pageRef: blog
       weight: 1
     - name: About
-      url: about/
+      pageRef: about
       weight: 2
     - name: Contributions
-      url: contributions/
+      pageRef: contributions
       weight: 3
-    - name: Search
-      url: /search/
-      weight: 4
-
+  footer:
+    - name: Contact Me
+      url: mailto:contact@niravraval.com
+      weight: 1

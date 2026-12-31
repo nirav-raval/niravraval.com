@@ -1,0 +1,9 @@
+{{/* The theme only uses hand-written summaries here, which the posts don't have. */}}
+{{ $description := .Description }}
+{{ if .IsHome }}{{ $description = site.Params.homeDescription }}{{ end }}
+{{ if not (or $description .RawSummary) }}
+  {{ $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}
+{{ end }}
+{{ if and $description (or .IsHome (not (or .Description .RawSummary))) }}
+  <meta name="description" content="{{ $description }}">
+{{ end }}

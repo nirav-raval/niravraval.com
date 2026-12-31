@@ -1,0 +1,21 @@
+{{/* GoatCounter view count. Shown on the page itself; on cards only an empty
+     marker is written (hidden in custom.css), so lists don't call GoatCounter
+     once per post. */}}
+{{ if eq page.RelPermalink .RelPermalink }}
+  <span class="post-views">👀 <span id="post-views" data-path="{{ strings.TrimSuffix "/" .RelPermalink }}">…</span> Views</span>
+  <script>
+    (function () {
+      var el = document.getElementById("post-views");
+      fetch("https://{{ site.Params.goatcounter }}.goatcounter.com/counter/" + encodeURIComponent(el.dataset.path) + ".json")
+        .then(function (r) {
+          if (r.status === 404) return { count_unique: "0" }; // no visits recorded yet
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then(function (d) { el.textContent = d.count_unique; })
+        .catch(function () { el.parentNode.classList.add("post-views-off"); });
+    })();
+  </script>
+{{ else }}
+  <span class="post-views post-views-off"></span>
+{{ end }}

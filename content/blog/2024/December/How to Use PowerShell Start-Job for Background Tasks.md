@@ -8,6 +8,7 @@ tags:
   - Scripting
 author: Nirav Raval
 showToc: false
+showTableOfContents: false
 TocOpen: false
 draft: false
 hidemeta: false

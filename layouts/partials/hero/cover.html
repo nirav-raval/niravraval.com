@@ -1,0 +1,22 @@
+{{/* Post cover from the "cover:" front matter: image, alt, caption, hidden. */}}
+{{ $cover := .Params.cover | default dict }}
+{{ if not $cover.hidden }}
+  {{ with (partial "functions/feature-resource.html" .).resource }}
+    {{ $image := partial "functions/responsive-image.html" (dict "resource" . "widths" (slice 600 900 1200)) }}
+    <figure class="post-cover">
+      <img
+        src="{{ $image.src }}"
+        {{ with $image.srcset }}srcset="{{ . }}" sizes="(min-width: 1280px) 1024px, 90vw"{{ end }}
+        {{ with $image.width }}width="{{ . }}"{{ end }}
+        {{ with $image.height }}height="{{ . }}"{{ end }}
+        alt="{{ $cover.alt | default $.Title }}"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        class="w-full rounded-xl nozoom">
+      {{ with $cover.caption }}
+        <figcaption class="mt-2 text-sm text-center text-neutral-500 dark:text-neutral-400">{{ . | markdownify }}</figcaption>
+      {{ end }}
+    </figure>
+  {{ end }}
+{{ end }}

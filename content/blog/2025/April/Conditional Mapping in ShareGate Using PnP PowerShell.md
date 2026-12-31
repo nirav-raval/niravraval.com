@@ -32,7 +32,7 @@ cover:
   hidden: false
 ---
 
-In my last [blog post](https://niravraval.com/blog/2025/april/how-to-achieve-conditional-mapping-with-sharegate/#option-2-use-pnp-powershell-after-migration), I explained two ways to tackle conditional mapping in ShareGate. In this post, I'll show you how to use the [PnP PowerShell module]((https://pnp.github.io/powershell/index.html)) to handle conditional mapping more efficiently.
+In my last [blog post](https://niravraval.com/blog/2025/april/how-to-achieve-conditional-mapping-with-sharegate/#option-2-use-pnp-powershell-after-migration), I explained two ways to tackle conditional mapping in ShareGate. In this post, I'll show you how to use the [PnP PowerShell module](https://pnp.github.io/powershell/index.html) to handle conditional mapping more efficiently.
 
 As I mentioned earlier, it's not practical to rely on the ShareGate user interface for each site. That’s where I recommend a better approach -> using PnP PowerShell module.
 

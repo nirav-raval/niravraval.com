@@ -1,0 +1,52 @@
+/* Site-specific additions to Blowfish. */
+
+/* View count: hide the empty marker on cards, and the dot in front of it. */
+.post-views-off,
+span:has(+ .post-views-off) {
+  display: none;
+}
+
+.post-cover {
+  margin: 0 0 1.5rem;
+}
+
+/* Images inside the about page text */
+.about-photo {
+  float: left;
+  width: 50%;
+  margin: 0.4rem 1.5rem 0.75rem 0;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .about-photo {
+    float: none;
+    width: 100%;
+  }
+}
+
+.badge-image {
+  display: inline-block;
+  width: 24%;
+  margin: 0;
+}
+
+.pr-button {
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--color-primary-600));
+  color: rgb(var(--color-neutral));
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pr-button:hover:not(:disabled),
+.pr-button:focus-visible {
+  background-color: rgb(var(--color-primary-700));
+}
+
+.pr-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

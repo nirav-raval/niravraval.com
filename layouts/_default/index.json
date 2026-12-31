@@ -1,0 +1,20 @@
+{{- /* Search index. Overrides the theme: posts and pages only, and "searchHidden: true" is respected. */ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+  {{- if not .Params.searchHidden -}}
+    {{- $entry := dict
+      "title" (.Title | emojify | safeJS)
+      "section" ((site.GetPage "section" .Section).Title | emojify | safeJS)
+      "summary" (.Summary | plainify | htmlUnescape | safeJS)
+      "content" (.Plain | safeJS)
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+      "type" .Type
+    -}}
+    {{- if not .Date.IsZero -}}
+      {{- $entry = merge $entry (dict "date" (.Date | time.Format (site.Language.Params.dateFormat | default ":date_long"))) -}}
+    {{- end -}}
+    {{- $index = $index | append $entry -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

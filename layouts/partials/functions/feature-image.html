@@ -1,0 +1,7 @@
+{{/* Overrides the theme: use the "cover.image" already in the posts, so no post
+     needs a separate "featureimage" line. "featureimage" still wins when set. */}}
+{{ $image := .Params.featureimage | default "" }}
+{{ if not $image }}
+  {{ with .Params.cover }}{{ with .image }}{{ $image = . }}{{ end }}{{ end }}
+{{ end }}
+{{ return $image }}

@@ -17,7 +17,6 @@ searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: false
-ShowWordCount: false
 ShowRssButtonInSectionTermList: false
 UseHugoToc: false
 cover:
@@ -26,6 +25,12 @@ cover:
   caption:
   relative: true
   hidden: true
+showComments: false
+showAuthor: false
+showPagination: false
+showWordCount: false
+showTableOfContents: false
+sharingLinks: false
 ---
 
 {{< left-image src="/Images/About_me/Nirav_about.jpg" alt=" " >}}

@@ -1,12 +1,10 @@
+{{/* Giscus. Discussions are matched by pathname, so existing comments follow the post. */}}
 <script>
-
-  function getGiscusTheme() {
-    var saved = localStorage.getItem("pref-theme");
-    if (saved) return saved === "dark" ? "dark" : "light";
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  }
-
   (function () {
+    function giscusTheme() {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
+
     var s = document.createElement("script");
     s.src = "https://giscus.app/client.js";
     s.setAttribute("data-repo", "nirav-raval/niravraval.com");
@@ -18,28 +16,21 @@
     s.setAttribute("data-reactions-enabled", "1");
     s.setAttribute("data-emit-metadata", "0");
     s.setAttribute("data-input-position", "bottom");
-    s.setAttribute("data-theme", getGiscusTheme());
+    s.setAttribute("data-theme", giscusTheme());
     s.setAttribute("data-lang", "en");
     s.setAttribute("crossorigin", "anonymous");
     s.async = true;
     document.currentScript.parentNode.insertBefore(s, document.currentScript.nextSibling);
+
+    // Follow the light/dark switch, which toggles the "dark" class on <html>.
+    new MutationObserver(function () {
+      var frame = document.querySelector("iframe.giscus-frame");
+      if (frame) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme() } } },
+          "https://giscus.app"
+        );
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   })();
-
-  // Also sync theme whenever the user toggles it live on the current page.
-  function updateGiscusTheme() {
-    var theme = getGiscusTheme();
-    var frame = document.querySelector("iframe.giscus-frame");
-    if (frame) {
-      frame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: theme } } },
-        "https://giscus.app"
-      );
-    }
-  }
-
-  var observer = new MutationObserver(updateGiscusTheme);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
 </script>
